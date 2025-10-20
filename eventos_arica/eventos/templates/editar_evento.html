@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Evento</title>
+    <link rel="stylesheet" href="{% static 'eventos/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Editar Evento</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Actualizar Evento</button>
+        </form>
+        {% if form.errors %}
+            <div class="error-messages">
+                <h2>Errores:</h2>
+                <ul>
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        <a href="{% url 'index' %}" class="btn btn-secondary">Volver al Inicio</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+        <h1>Panel de Administración</h1>
+        <ul>
+            <li><a href="{% url 'crear_evento' %}" class="btn btn-primary">Crear Nuevo Evento</a></li>
+            <li><a href="{% url 'lista_eventos' %}" class="btn btn-primary">Ver Lista de Eventos</a></li>
+        </ul>
+    </div>
+{% endblock %}

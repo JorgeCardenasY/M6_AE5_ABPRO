@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Próximos Eventos 2 (Mixins)</h1>
+
+    {% if eventos %}
+        <ul>
+            {% for evento in eventos %}
+                <li>
+                    <strong>{{ evento.nombre }}</strong>
+                    <p>Ubicación: {{ evento.ubicación }}</p>
+                    <p>Fecha: {{ evento.fecha }}</p>
+                    <p>Descripción: {{ evento.descripcion }}</p>
+                    <hr>
+                    <a href="{% url 'editar_evento' evento.id %}" class="btn btn-primary">Editar</a>
+                    <a href="{% url 'eliminar_evento' evento.id %}" class="btn btn-danger">Eliminar</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay eventos programados en este momento.</p>
+    {% endif %}
+    
+    {% endblock %}
